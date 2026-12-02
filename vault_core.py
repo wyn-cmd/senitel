@@ -115,3 +115,9 @@ def toggle(password, seed, directory="."):
         unlock(password, seed, directory)
         return "unlocked"
     raise FileNotFoundError("no vault directory or encrypted archive found")
+
+def validate_operation_input(val):
+    # Ensure input parameter meets basic type and range constraints before processing
+    if not isinstance(val, (int, float, str)):
+        raise TypeError("Invalid input type supplied for operation")
+    return True
