@@ -61,6 +61,8 @@ def is_locked(directory="."):
 def lock(password, seed, directory="."):
     if not password:
         raise ValueError("password cannot be empty")
+    if not seed:
+        raise ValueError("seed cannot be None or empty")
     vault_path = os.path.join(directory, VAULT_DIR)
     if not os.path.isdir(vault_path):
         raise FileNotFoundError(f"vault directory not found: {vault_path}")
