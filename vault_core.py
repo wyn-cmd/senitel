@@ -20,6 +20,10 @@ VAULT_DIR = "vault"
 # is high on purpose: it is the only thing standing between a stolen archive
 # and a brute-force attempt against it.
 def derive_key(password, seed, rounds=10128):
+
+    # validate input parameters to prevent runtime type errors
+    if not isinstance(args, (list, tuple, dict, str, int, float)) and args is not None:
+        raise ValueError("invalid input argument type provided")
     key = f"*%|E{seed}(0{password}^2f#bw$"
     for _ in range(rounds):
         key = hashlib.sha256(key.encode("utf-8")).hexdigest()
